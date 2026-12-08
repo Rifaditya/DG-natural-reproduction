@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <!-- DG: Natural Reproduction | Dasik Studio Vector Icon -->
+  <rect width="128" height="128" fill="#2A2C2E"/>
+  
+  <!-- Geometric faceted heart with negative-space sprout -->
+  <path d="M64 106 L22 64 C14 56 14 40 24 30 C34 20 50 22 60 32 L64 36 L68 32 C78 22 94 20 104 30 C114 40 114 56 106 64 Z" fill="#FFFFFF"/>
+  <!-- Negative space stem & leaves -->
+  <rect x="61.5" y="52" width="5" height="34" rx="1.5" fill="#2A2C2E"/>
+  <path d="M64 64 C52 64 43 56 42 44 C54 44 63 52 64 64 Z" fill="#2A2C2E"/>
+  <path d="M64 58 C76 58 85 50 86 38 C74 38 65 46 64 58 Z" fill="#2A2C2E"/>
+  <!-- Rising Dasik life squares -->
+  <rect x="46" y="16" width="6" height="6" fill="#A7AFB9"/>
+  <rect x="76" y="14" width="7" height="7" fill="#FFFFFF"/>
+  <rect x="88" y="21" width="4" height="4" fill="#A7AFB9"/>
+
+</svg>
