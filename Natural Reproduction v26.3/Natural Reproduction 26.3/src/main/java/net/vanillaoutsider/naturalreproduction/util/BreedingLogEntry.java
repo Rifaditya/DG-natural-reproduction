@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.naturalreproduction.util;
 
 import net.minecraft.core.BlockPos;

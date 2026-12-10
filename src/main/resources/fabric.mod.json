@@ -12,7 +12,7 @@
         "sources": "https://github.com/Rifaditya/DG-natural-reproduction",
         "issues": "https://github.com/Rifaditya/DG-natural-reproduction/issues"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "DSRL-1.0",
     "icon": "assets/natural-reproduction/icon.png",
     "environment": "*",
     "entrypoints": {
