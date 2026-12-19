@@ -2,6 +2,15 @@
 
 All notable changes to **Natural Reproduction** for Minecraft 1.20.1 are documented in this file.
 
+## [1.4.49+1.20.1] - 2026-12-19
+
+### Fixed
+- **Startup Crash Dependency Floor & Category API Fix**:
+  - Thanks to @fluo4473 (GitHub Issue #2) for submitting all four crash logs that traced both startup failures on 1.20.1.
+  - Raised the minimum required `dasik-library` version from `>=1.1.0+1.20.1` to `>=1.4.5+1.20.1` and rebuilt against `1.5.0+1.20.1-fabric` so Fabric Loader cleanly rejects incompatible `1.4.0`–`1.4.4` releases instead of crashing with `NoSuchMethodError` or `ClassFormatError`.
+  - Switched `CustomGameRuleCategory` registration to Dasik Library's native API class to match `1.4.5+` and `1.5.0+` cleanly.
+  - Packaged with the previously queued removal of the legacy startup reflection check (`ModVersionGuard`) and updated DSRL-1.0 license metadata.
+
 ## [1.4.48+1.20.1] - 2026-10-31
 
 ### Fixed & Improved

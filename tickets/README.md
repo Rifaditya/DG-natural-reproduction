@@ -21,6 +21,7 @@ This directory contains dedicated atomic ticket files for **Natural Reproduction
 | `[BL-NR-018]` | `[TECH_DEBT]` | Wiki Audit & Update to Latest Version: Natural Reproduction | `📌 DEFERRED` | [BL-NR-018.md](BL-NR-018.md) |
 | `[BL-NR-019]` | `[TECH_DEBT]` | Adopt Per-Mod Advancement-Triggered Early Access Support Prompt (`DasikPromptRegistry`) | `📌 DEFERRED` | [BL-NR-019.md](./BL-NR-019.md) |
 | `[BL-NR-020]` | `[BUGFIX]` | Fix `DasikSupportHelper.openKofi(Screen)` ABI Mismatch Across All Anchors (`YaclScreenHelper`) | `✅ RESOLVED` | [`BL-NR-020.md`](BL-NR-020.md) |
+| `[BL-NR-021]` | `[BUGFIX]` | Fix 1.20.1 / 1.21.1 Startup Crash: Tighten `dasik-library` Dependency Floor & Ship `ModVersionGuard`-Free Builds (GitHub Issue #2, `@fluo4473`) | `✅ RESOLVED` | [`BL-NR-021.md`](BL-NR-021.md) |
 
 ---
 

@@ -18,7 +18,7 @@ repositories {
     maven { url "https://maven.isxander.dev/snapshots" }
     maven { url = "https://api.modrinth.com/maven" }
     flatDir {
-        dirs 'e:/Minecraft Project/Dasik Library v1.20.1/Archive Jar of all versions/MC 1.20.1'
+        dirs 'e:/Minecraft Project/minecraft-mod-release-hub/archives/Dasik Library'
     }
 }
 
@@ -108,6 +108,17 @@ afterEvaluate {
                 }
                 println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to root Archive: ${outerArchive.canonicalPath}"
             }
+
+            // 1b. Central Versioned Archive
+            def versionedArchive = file("../../Archive Jar of all versions/MC 1.20.1")
+            if (!versionedArchive.exists()) {
+                versionedArchive.mkdirs()
+            }
+            copy {
+                from jarFile
+                into versionedArchive
+            }
+            println "[VERSIONED-ARCHIVE] Successfully copied ${jarFile.name} to versioned Archive: ${versionedArchive.canonicalPath}"
 
             // 2. Central Release Hub Archives Sync
             File hubCandidate = projectDir

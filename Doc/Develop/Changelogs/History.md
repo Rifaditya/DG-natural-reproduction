@@ -1,5 +1,22 @@
 # Natural Reproduction - Version History
 
+## [1.4.49+1.20.1 / 1.4.49+1.21.1] - 2026-12-19
+
+### Fixed & Verified
+- **[BL-NR-021] Fix `1.20.1` / `1.21.1` Startup Crash: Tighten `dasik-library` Dependency Floor & Ship `ModVersionGuard`-Free Builds (GitHub Issue #2)**:
+  - **Community Credit**: Reported by `@fluo4473` (GitHub Issue #2, `2026-11-05`).
+  - Tightened `src/main/resources/fabric.mod.json` `"dasik-library"` floor from `>=1.1.0+1.20.1` / `>=1.1.0+1.21.1` to `>=1.4.5+1.20.1` / `>=1.4.5+1.21.1`, rejecting broken `1.4.0`–`1.4.4` JARs (`NoSuchMethodError`, `ClassFormatError`, and empty `1.4.3+1.21.1.jar` stub).
+  - Updated `gradle.properties` to `mod_version=1.4.49+1.20.1` / `1.4.49+1.21.1` and `dasik_library_version=1.5.0+1.20.1-fabric` / `1.5.0+1.21.1-fabric`.
+  - Switched `NaturalReproductionFabric.java:11` from dropped `net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory` to `net.dasik.social.api.gamerule.CustomGameRuleCategory` so both source and bytecode bind directly to the native API across `1.4.5+` and `1.5.0+`.
+  - Added Pillar 5 regression assertions (`testDasikLibraryDependencyFloor`, native `CustomGameRuleCategory` import check) and updated stale `GPLv3` test display/comment labels to `DSRL v1.0` in `NaturalReproductionSidednessContractTest.java`.
+  - Added central `Archive Jar of all versions/MC 1.20.1` and `MC 1.21.1` copy step to `build.gradle` `archiveReleaseJar`.
+  - Verified:
+    - Gradle `./gradlew.bat test build --no-daemon --console=plain`: `68/68` passing on `1.20.1` and `68/68` passing on `1.21.1` (`0` failures/errors/skipped); Discord `#early-access-builds` uploaded both JARs (`129.2 KB` / `130.8 KB`, `0` failed).
+    - Bytecode ABI audit: `0` `ModVersionGuard`/`checkClass` references; `44/44` `net/dasik/*` method and constructor references verified present in both `1.4.5` and `1.5.0` Fabric JARs on both anchors.
+    - `verify_vanilla_join.py` Layer 1: PASS (`0/0`) on both JARs + `MC-DasikLibrary`; Layer 2 live packaged server boot: PASS (`PLAY`) on `1.20.1` (protocol `763`) and `1.21.1` (protocol `767`) with `dasik-library 1.5.0`. (Note: the `1.4.5` boot attempt reused a staging folder containing `1.5.0`, so `1.4.5` compatibility is backed by the `44/44` `javap` descriptor cross-check rather than isolated runtime boot.)
+    - `code_auditor.py`: 0 findings introduced; pre-existing advisory on `AnimalDropScaleMixin.java:46` verified as a false positive (`applyScaleDropMultiplier` mutates `stack` in place).
+    - Queued `- [ ] 1.4.49+1.20.1` and `- [ ] 1.4.49+1.21.1` in anchor-exclusive `RELEASE_QUEUE.md` files (not published live).
+
 ## [1.4.49+26.x] - 2026-11-26
 
 ### Fixed & Verified

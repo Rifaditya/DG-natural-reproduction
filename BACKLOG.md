@@ -1,7 +1,7 @@
 # 📌 Natural Reproduction Backlog
 
-<!-- Highest Historical ID: BL-NR-020 (Next Ticket Must Start at BL-NR-021) -->
-> **Next Available Ticket ID**: `[BL-NR-021]`
+<!-- Highest Historical ID: BL-NR-021 (Next Ticket Must Start at BL-NR-022) -->
+> **Next Available Ticket ID**: `[BL-NR-022]`
 
 This file tracks planned features, technical refinements, performance optimizations, and deferred bug fixes for **Natural Reproduction** under the **Delayed Gratification (DG)** design track (*"Invest in the world, and the world pays dividends"*).
 

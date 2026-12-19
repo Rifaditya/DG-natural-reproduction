@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * NaturalReproductionSidednessContractTest: Pillar 5 Sidedness, Manifest & License Hygiene Contract Test Suite.
  *
  * Verifies across all version anchors:
- * - Line 1 of all .java files has the exact GPLv3 license header.
+ * - Line 1 of all .java files contains zero stale per-file copyright/GPLv3 headers (DSRL v1.0).
  * - Common sources & bytecode contain zero unguarded client package imports or constant pool references.
  * - Obsolete version guard reflection is purged and zero unremapped Class.forName calls exist in entrypoint.
  * - fabric.mod.json declares universal environment ("*") and complete entrypoints ("main", "modmenu").
@@ -58,7 +58,7 @@ public class NaturalReproductionSidednessContractTest {
     }
 
     @Test
-    @DisplayName("Pillar 5: Exact single-line GPLv3 license header present on line 1 across all sources")
+    @DisplayName("Pillar 5: No stale per-file copyright or GPLv3 headers on line 1 (DSRL v1.0)")
     void testLicenseHeaders() throws IOException {
         Path root = findProjectRoot();
         Path[] sourceRoots = new Path[] {
@@ -150,6 +150,31 @@ public class NaturalReproductionSidednessContractTest {
         String content = Files.readString(entrypointPath, StandardCharsets.UTF_8);
         assertFalse(content.contains("ModVersion" + "Guard"), "NaturalReproductionFabric.java must not reference legacy version guard");
         assertFalse(content.contains("Class.forName"), "NaturalReproductionFabric.java must not contain Class.forName");
+        assertFalse(content.contains("net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory"),
+            "NaturalReproductionFabric.java must use net.dasik.social.api.gamerule.CustomGameRuleCategory");
+        assertTrue(content.contains("import net.dasik.social.api.gamerule.CustomGameRuleCategory;"),
+            "NaturalReproductionFabric.java must import net.dasik.social.api.gamerule.CustomGameRuleCategory");
+    }
+
+    @Test
+    @DisplayName("Pillar 5: fabric.mod.json enforces safe dasik-library ABI floor (>=1.4.5)")
+    void testDasikLibraryDependencyFloor() throws IOException {
+        Path root = findProjectRoot();
+        Path fabricModPath = root.resolve("src/main/resources/fabric.mod.json");
+        JsonObject json = JsonParser.parseString(Files.readString(fabricModPath, StandardCharsets.UTF_8)).getAsJsonObject();
+        assertTrue(json.has("depends"), "fabric.mod.json must declare 'depends'");
+        JsonObject depends = json.getAsJsonObject("depends");
+        assertTrue(depends.has("dasik-library"), "depends must declare 'dasik-library'");
+        String bound = depends.get("dasik-library").getAsString().trim();
+        assertTrue(bound.startsWith(">="), "dasik-library bound must start with '>=': " + bound);
+        String verPart = bound.substring(2).split("\\+")[0].trim();
+        String[] parts = verPart.split("\\.");
+        assertEquals(3, parts.length, "Expected major.minor.patch in dasik-library bound: " + bound);
+        int major = Integer.parseInt(parts[0]);
+        int minor = Integer.parseInt(parts[1]);
+        int patch = Integer.parseInt(parts[2]);
+        boolean safe = major > 1 || (major == 1 && (minor > 4 || (minor == 4 && patch >= 5)));
+        assertTrue(safe, "dasik-library dependency floor must be >=1.4.5 to reject broken 1.4.0-1.4.4 JARs: " + bound);
     }
 
     @Test

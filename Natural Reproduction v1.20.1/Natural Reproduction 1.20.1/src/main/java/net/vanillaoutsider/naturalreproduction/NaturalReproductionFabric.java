@@ -8,7 +8,7 @@ import net.dasik.social.api.genetics.GeneticsLimitRegistry;
 import net.dasik.social.api.genetics.MutationRule;
 import net.dasik.social.api.genetics.TraitConfig;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.gamerule.v1.CustomGameRuleCategory;
+import net.dasik.social.api.gamerule.CustomGameRuleCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;

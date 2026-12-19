@@ -2,6 +2,7 @@
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] 1.4.49+1.20.1 (2026-12-19) - Startup Crash Dependency Floor Fix: Tightened `dasik-library` dependency to `>=1.4.5+1.20.1`, switched `CustomGameRuleCategory` to Dasik Library's API, rebuilt against `1.5.0+1.20.1-fabric` (DSRL-1.0, `ModVersionGuard`-free), credited `@fluo4473` (GitHub Issue #2). Priority fix superseding unpublished `1.4.44-1.4.48+1.20.1`.
 - [ ] **1.4.48+1.20.1** (2026-10-31) - **Gestation Timer Calibration & Biological Bug Sweep ([BL-NR-015])**: Reported by Night Dragon (Jasmine) and Muqington. 20x pregnancy timer bug fix (`AnimalGestationHelper`), manual gestation defaulted to false for instant vanilla breeding, bee hive entity discard gestation exemption, untamed cat/wolf/horse proximity mating fix, expanded pig pasture blocks, and YACL configuration screen reflection fix.
 - [ ] **1.4.47+1.20.1** (2026-10-30) - **Mod-Level Entity Isolation & Data-Driven Herd Dynamics ([BL-NR-012])**: Reported by Muqington. Native mod-level code isolation, `#natural-reproduction:herd_animals` whitelist gating, modded reproduction gating (`allow_modded_animals` & `modded_herd_dynamics` GameRules), and bypass of breeding gestation hijack for external creature mods.
 - [ ] **`1.4.46+1.20.1`** (2026-10-29) - **Universal Brigadier Command Framework Migration**: Refactored command suite to adopt DasikLibrary's ModCommandDispatcher, UniversalCommandRegistry, and GameRuleCommandBridge with saturated bounds arithmetic, full subcommand parity, and automated JUnit test suite.
